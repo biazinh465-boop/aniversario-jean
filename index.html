@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Aniversário, Jean! 💙</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #050914;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, #123c783d, transparent 35%),
+    radial-gradient(circle at 80% 80%, #0066ff25, transparent 35%);
+  z-index: -1;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#5ba8ff 1px, transparent 1px);
+  background-size: 75px 75px, 110px 110px;
+  background-position: 0 0, 35px 40px;
+  opacity: .3;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.tag {
+  color: #62aaff;
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(42px, 9vw, 75px);
+  color: white;
+  text-shadow: 0 0 25px #087cff;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: #b6c9e8;
+  font-size: 17px;
+  margin-bottom: 35px;
+}
+
+button {
+  border: 1px solid #55a5ff;
+  background: linear-gradient(135deg, #087cff, #1644a5);
+  color: white;
+  padding: 15px 30px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 25px #087cff65;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 35px #087cff;
+}
+
+#surprise {
+  display: none;
+  max-width: 650px;
+  width: 100%;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel {
+  background: #0c1729eF;
+  border: 1px solid #2466b5;
+  border-radius: 20px;
+  padding: 30px;
+  margin: 20px 0;
+  box-shadow: 0 0 30px #087cff22;
+}
+
+.panel h2 {
+  color: #65adff;
+  margin-bottom: 15px;
+}
+
+.panel p {
+  color: #d5e2f5;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.cake {
+  font-size: 65px;
+  margin: 20px 0;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.time {
+  background: #102849;
+  border: 1px solid #3179c9;
+  border-radius: 12px;
+  padding: 15px;
+  min-width: 75px;
+}
+
+.time strong {
+  display: block;
+  font-size: 25px;
+  color: #72b8ff;
+}
+
+.time span {
+  font-size: 11px;
+  color: #b6c9e8;
+}
+
+.secret {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #102849;
+  border: 1px dashed #65adff;
+  animation: appear .8s ease;
+}
+
+.secret p {
+  color: white;
+}
+
+footer {
+  color: #6482a9;
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  z-index: 10;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width: 480px) {
+  .panel { padding: 22px 16px; }
+  .subtitle { font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<main class="container">
+
+  <div id="intro">
+    <div class="tag">★ PLAYER 01 • SPECIAL DAY ★</div>
+    <h1>Jean! 💙</h1>
+    <p class="subtitle">
+      Parece que temos uma missão especial hoje...
+    </p>
+    <button onclick="openSurprise()">
+      🎁 ABRIR SURPRESA
+    </button>
+  </div>
+
+  <section id="surprise">
+
+    <div class="tag">MISSION COMPLETE ✦</div>
+
+    <h1>Feliz aniversário!</h1>
+
+    <div class="cake">🎂</div>
+
+    <div class="panel">
+      <h2>💙 Uma mensagem para você</h2>
+      <p>
+        Jean, feliz aniversário!! 🥳
+        Espero que seu dia seja incrível, cheio de alegria,
+        diversão e momentos especiais.
+        <br><br>
+        Que você consiga realizar seus sonhos, conquistar
+        seus objetivos e tenha muitos motivos para sorrir.
+        Continue sendo essa pessoa divertida!
+        <br><br>
+        Mesmo que nossa amizade seja pela internet,
+        fico feliz por ter conhecido você.
+        Obrigada pelas conversas, pelas risadas e pelos
+        momentos que compartilhamos jogando.
+        <br><br>
+        Aproveite muito seu dia! Você merece tudo de bom.
+        Que venham muitas outras aventuras e partidas! 🎮
+      </p>
+    </div>
+
+    <div class="panel">
+      <h2>⏳ Contagem para o próximo aniversário</h2>
+      <p id="birthdayText">Preparando a próxima missão...</p>
+
+      <div class="countdown">
+        <div class="time">
+          <strong id="days">00</strong>
+          <span>DIAS</span>
+        </div>
+        <div class="time">
+          <strong id="hours">00</strong>
+          <span>HORAS</span>
+        </div>
+        <div class="time">
+          <strong id="minutes">00</strong>
+          <span>MINUTOS</span>
+        </div>
+        <div class="time">
+          <strong id="seconds">00</strong>
+          <span>SEGUNDOS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>🔐 Mensagem secreta</h2>
+      <p>Você desbloqueou uma mensagem especial!</p>
+      <br>
+      <button onclick="showSecret()">
+        DESBLOQUEAR 💌
+      </button>
+
+      <div class="secret" id="secret">
+        <p>
+          🎮 Você ganhou uma conquista especial!<br><br>
+          Conquista desbloqueada: AMIGO INCRÍVEL! 🏆<br><br>
+          Obrigada por fazer parte das minhas aventuras
+          virtuais. Que nossa amizade continue rendendo
+          muitas risadas, conversas e boas lembranças.
+          <br><br>
+          Feliz vida, Jean! 💙
+        </p>
+      </div>
+    </div>
+
+    <button onclick="celebrate()">
+      🎉 COMEMORAR!
+    </button>
+
+    <footer>
+      Feito com carinho 💙 | Para o Jean
+    </footer>
+
+  </section>
+</main>
+
+<script>
+
+// ABRIR A SURPRESA
+function openSurprise() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("surprise").style.display = "block";
+  celebrate();
+  updateCountdown();
+}
+
+// MENSAGEM SECRETA
+function showSecret() {
+  const secret = document.getElementById("secret");
+  secret.style.display = "block";
+  celebrate();
+}
+
+// CONFETES
+function celebrate() {
+  const emojis = ["💙", "✨", "🎉", "⭐", "🎮", "💫"];
+
+  for (let i = 0; i < 65; i++) {
+    const piece = document.createElement("div");
+    piece.className = "confetti";
+    piece.textContent =
+      emojis[Math.floor(Math.random() * emojis.length)];
+
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.animationDuration =
+      (2 + Math.random() * 3) + "s";
+    piece.style.fontSize =
+      (12 + Math.random() * 20) + "px";
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 5500);
+  }
+}
+
+// DATA DO ANIVERSÁRIO
+// Jean faz aniversário em 28 de novembro.
+// Altere o mês e o dia abaixo se necessário.
+const birthdayMonth = 10; // Novembro (janeiro = 0)
+const birthdayDay = 27;
+
+function updateCountdown() {
+  const now = new Date();
+  let year = now.getFullYear();
+
+  let target = new Date(
+    year, birthdayMonth, birthdayDay, 0, 0, 0
+  );
+
+  // Se o aniversário já passou, calcula o próximo.
+  if (now > target) {
+    target = new Date(
+      year + 1, birthdayMonth, birthdayDay, 0, 0, 0
+    );
+  }
+
+  const difference = target - now;
+
+  if (difference <= 0) {
+    document.getElementById("birthdayText").textContent =
+      "É HOJE! FELIZ ANIVERSÁRIO, JEAN! 🎂";
+    return;
+  }
+
+  const days = Math.floor(difference / 86400000);
+  const hours = Math.floor((difference % 86400000) / 3600000);
+  const minutes = Math.floor((difference % 3600000) / 60000);
+  const seconds = Math.floor((difference % 60000) / 1000);
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = hours;
+  document.getElementById("minutes").textContent = minutes;
+  document.getElementById("seconds").textContent = seconds;
+
+  document.getElementById("birthdayText").textContent =
+    "A próxima aventura começa em:";
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+</script>
+
+</body>
+</html>
